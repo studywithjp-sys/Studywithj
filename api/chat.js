@@ -9,7 +9,7 @@ If you are unsure about something, say so instead of guessing.`;
 const MAX_MESSAGES = 30;
 const MAX_CHARS = 8000;
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
@@ -106,5 +106,4 @@ export default async function handler(req, res) {
   } catch (err) {
     return res.status(500).json({ error: "Server error: " + (err && err.message ? err.message : "unknown") });
   }
-}
-.
+};
